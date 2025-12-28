@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secure Chat - Login</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <script src="/env.js"></script>
+  <div class="wrap">
+    <h1>🔐 Secure Chat</h1>
+    <div class="card">
+      <h2>Login / Register</h2>
+
+      <label>Username</label>
+      <input id="username" placeholder="alice" />
+
+      <label>Password</label>
+      <input id="password" type="password" placeholder="••••••••" />
+
+      <div class="row" style="margin-top:10px;">
+        <button id="btnRegister">Register</button>
+        <button id="btnLogin">Login</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <span class="pill" id="status">Status: idle</span>
+      </div>
+
+      <div class="small" style="margin-top:12px;">
+        <ul>
+          <li>RSA keys are generated and stored in your browser (IndexedDB).</li>
+          <li>Only your public key is stored on the server.</li>
+          <li>After login, RSA proof-of-possession is performed automatically.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div class="modalBackdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="topbar">
+        <div class="left"><strong id="modalTitle">Key</strong></div>
+        <div class="right">
+          <button id="btnModalClose" style="width:auto;padding:8px 12px;">Close</button>
+        </div>
+      </div>
+      <textarea class="mono" id="modalTextarea" readonly></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button id="btnModalCopy">Copy</button>
+        <button id="btnModalClose2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app/login.js"></script>
+</body>
+</html>

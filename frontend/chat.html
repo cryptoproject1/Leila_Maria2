@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secure Chat - Chat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <script src="/env.js"></script>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="left">
+        <h1 style="margin:0;">💬 Chat</h1>
+        <span class="pill" id="peerPill" style="margin-left:10px;">—</span>
+      </div>
+      <div class="right" style="display:flex;gap:10px;align-items:center;">
+        <span class="pill" id="status">Status: idle</span>
+        <button id="btnBack" style="width:auto;padding:8px 12px;">Back</button>
+        <button id="btnLogout" style="width:auto;padding:8px 12px;">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Keys</h2>
+      <div class="row">
+        <button id="btnShowPublic">Show Public Key</button>
+        <button id="btnShowPrivate">Show Private Key</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button id="btnResetChatKey">Reset Chat AES Key</button>
+        <button id="btnReconnect">Reconnect WS</button>
+      </div>
+      <div class="small" style="margin-top:10px;">If decryption fails, try “Reset Chat AES Key”.</div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Messages</h2>
+      <div class="log" id="log"></div>
+      <div class="footer">
+        <textarea id="msg" placeholder="Type message..."></textarea>
+        <button id="btnSend" style="width:160px;">Send 🔒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div class="modalBackdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="topbar">
+        <div class="left"><strong id="modalTitle">Key</strong></div>
+        <div class="right">
+          <button id="btnModalClose" style="width:auto;padding:8px 12px;">Close</button>
+        </div>
+      </div>
+      <textarea class="mono" id="modalTextarea" readonly></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button id="btnModalCopy">Copy</button>
+        <button id="btnModalClose2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app/chat.js"></script>
+</body>
+</html>

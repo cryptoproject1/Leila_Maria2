@@ -1,0 +1,39 @@
+:root { font-family: system-ui, Arial; }
+body { margin: 0; background: #0b0f17; color: #e8eefc; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 18px; }
+.card { background: #101827; border: 1px solid #1e2a44; border-radius: 14px; padding: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+h1 { font-size: 18px; margin: 0 0 12px; }
+h2 { font-size: 14px; margin: 0 0 10px; color: #bcd1ff; }
+label { font-size: 12px; color: #bcd1ff; display: block; margin: 10px 0 6px; }
+input, textarea, button, select {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #243455;
+  background: #0d1524;
+  color: #e8eefc;
+  padding: 10px;
+  outline: none;
+}
+textarea { min-height: 90px; resize: vertical; }
+button { cursor: pointer; border: 1px solid #2d4575; background: #14325f; font-weight: 600; }
+button:hover { background: #174076; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.small { font-size: 12px; color: #9fb6e6; line-height: 1.4; }
+.pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #0d2444; border: 1px solid #244c8c; color: #bcd1ff; font-size: 12px; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.list button { text-align: left; }
+.topbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.topbar .left { display: flex; gap: 10px; align-items: center; }
+.log { height: 420px; overflow: auto; padding: 10px; background: #0a1120; border: 1px solid #1e2a44; border-radius: 12px; font-size: 13px; }
+.msg { margin: 10px 0; }
+.msg .meta { font-size: 11px; color: #9fb6e6; margin-bottom: 4px; }
+.msg .bubble { display: inline-block; padding: 10px 12px; border-radius: 12px; background: #12284a; border: 1px solid #274b86; word-break: break-word; }
+.msg.me .bubble { background: #163b2a; border-color: #2f8a5f; }
+.msg.err .bubble { background: #3a1620; border-color: #8a2f4b; }
+.footer { margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.modalBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 18px; }
+.modal { width: min(900px, 100%); background: #101827; border: 1px solid #1e2a44; border-radius: 14px; padding: 14px; }
+.modal textarea { min-height: 240px; }
+.modal .row { grid-template-columns: 1fr 1fr; }
